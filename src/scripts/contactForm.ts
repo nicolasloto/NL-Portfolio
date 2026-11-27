@@ -19,6 +19,7 @@ export function initContactForm(): void {
   if (!(emailInput instanceof HTMLInputElement)) return;
   if (!(messageInput instanceof HTMLTextAreaElement)) return;
   if (!(submitBtn instanceof HTMLButtonElement)) return;
+  form.noValidate = true;
   const idleLabel = () => localize("Send Message");
   const loadingLabel = () => localize("Sending...");
 
@@ -144,19 +145,16 @@ export function initContactForm(): void {
     form.setAttribute("aria-busy", "true");
 
     try {
-      const body = new URLSearchParams(new FormData(form) as any);
       const response = await fetch(form.action, {
         method: "POST",
         headers: {
           Accept: "application/json",
-          "X-Requested-With": "XMLHttpRequest",
-          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
         },
-        body,
+        body: new FormData(form),
       });
 
       const data = await response.json().catch(() => ({}));
-      if (response.ok && data?.ok) {
+      if (response.ok && data?.ok === true) {
         setFeedback("Message sent successfully.", "ok");
         form.reset();
         [nameInput, emailInput, messageInput].forEach((input) => {
@@ -167,11 +165,10 @@ export function initContactForm(): void {
         setInlineError(emailError, "");
         setInlineError(messageError, "");
         updateEmailSuggestions();
-      } else if (response.status === 400) {
+      } else if (response.status === 400 || response.status === 422) {
         setFeedback("Please complete all required fields correctly.", "error");
       } else {
-        const requestId = typeof data?.requestId === "string" ? ` [ref: ${data.requestId}]` : "";
-        setFeedback(`Unable to send message right now. Please try again.${requestId}`, "error");
+        setFeedback("Unable to send message right now. Please try again.", "error");
       }
     } catch {
       setFeedback("Network error. Please try again.", "error");

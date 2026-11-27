@@ -61,43 +61,14 @@ npm run build
 npm run preview
 ```
 
-## Contact Form (`/api/contact`)
+## Contact Form
 
-The form sends emails with Gmail OAuth2 using a Vercel Function at `api/contact.ts`.
+The Astro form posts directly to Formspree. Its existing JavaScript handles
+validation and bilingual feedback. The HTML form also works without JavaScript.
 
-### Environment Variables
-
-Create a `.env` file:
-
-```env
-SMTP_USER=your@gmail.com
-GMAIL_CLIENT_ID=your_google_client_id
-GMAIL_CLIENT_SECRET=your_google_client_secret
-GMAIL_REFRESH_TOKEN=your_google_refresh_token
-CONTACT_FROM=Portfolio <your@gmail.com>
-CONTACT_TO=lotohectornicolas@gmail.com
-```
-
-Notes:
-- `CONTACT_TO` is optional and defaults to `lotohectornicolas@gmail.com`.
-- You must set your OAuth app in Google Cloud to Testing and add your Gmail as a test user.
-
-### Test Contact Locally
-
-Since `/api/contact` is a Vercel Function, it is not available with `astro dev`.
-
-Use:
-
-```bash
-vercel dev
-```
-
-Then open the URL shown by Vercel (usually `http://localhost:3000`) and submit the form.
+Verify the notification recipient in the Formspree dashboard, then submit a
+test from the preview deployment and check the dashboard and inbox.
 
 ## Deploy
 
-Recommended: Vercel.
-
-1. Import the repository into Vercel.
-2. Configure Gmail OAuth2 environment variables.
-3. Deploy.
+Import the repository into Vercel and deploy the Astro site.

@@ -19,9 +19,9 @@ import TestimonialsWidget from "../components/TestimonialsWidget.astro";
           <InfoWidgets />
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <SkillsWidget />
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-8 mb-8 items-start">
           <ProjectsWidget />
+          <SkillsWidget />
         </div>
 
         <div class="mb-8">
@@ -42,7 +42,7 @@ import TestimonialsWidget from "../components/TestimonialsWidget.astro";
 
 <style>
   .content-stage {
-    background: rgba(17, 19, 22, 0.84);
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    background: var(--geist-page);
+    border-top: 1px solid var(--geist-border);
   }
 </style>

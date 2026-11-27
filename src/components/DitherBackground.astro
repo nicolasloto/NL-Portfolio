@@ -154,18 +154,18 @@ const glyphOpacity =
     opacity: 0.75;
   }
 
-  .g1 { left: 4.5%; width: 16px; height: 170%; animation: glyph-fall-a 15.4s linear infinite; animation-delay: -6.2s; }
-  .g2 { left: 11.8%; width: 21px; height: 152%; animation: glyph-fall-b 11.8s linear infinite; animation-delay: -1.4s; }
-  .g3 { left: 18.7%; width: 14px; height: 166%; animation: glyph-fall-a 13.9s linear infinite; animation-delay: -8.1s; }
-  .g4 { left: 27.4%; width: 24px; height: 149%; animation: glyph-fall-b 16.1s linear infinite; animation-delay: -3.6s; }
-  .g5 { left: 35.9%; width: 17px; height: 173%; animation: glyph-fall-a 12.7s linear infinite; animation-delay: -9.4s; }
-  .g6 { left: 44.6%; width: 20px; height: 156%; animation: glyph-fall-b 14.6s linear infinite; animation-delay: -4.9s; }
-  .g7 { left: 53.2%; width: 13px; height: 168%; animation: glyph-fall-a 17.2s linear infinite; animation-delay: -12.3s; }
-  .g8 { left: 61.4%; width: 23px; height: 151%; animation: glyph-fall-b 13.2s linear infinite; animation-delay: -7.8s; }
-  .g9 { left: 69.1%; width: 15px; height: 165%; animation: glyph-fall-a 10.9s linear infinite; animation-delay: -2.7s; }
-  .g10 { left: 77.3%; width: 22px; height: 159%; animation: glyph-fall-b 15.7s linear infinite; animation-delay: -10.2s; }
-  .g11 { left: 85.7%; width: 14px; height: 172%; animation: glyph-fall-a 12.1s linear infinite; animation-delay: -5.3s; }
-  .g12 { left: 93.1%; width: 19px; height: 154%; animation: glyph-fall-b 16.8s linear infinite; animation-delay: -11.6s; }
+  .g1 { left: 4.5%; width: 16px; height: 170%; animation: glyph-fall-a 15.4s ease-in-out infinite alternate; animation-delay: -6.2s; }
+  .g2 { left: 11.8%; width: 21px; height: 152%; animation: glyph-fall-b 11.8s ease-in-out infinite alternate; animation-delay: -1.4s; }
+  .g3 { left: 18.7%; width: 14px; height: 166%; animation: glyph-fall-a 13.9s ease-in-out infinite alternate; animation-delay: -8.1s; }
+  .g4 { left: 27.4%; width: 24px; height: 149%; animation: glyph-fall-b 16.1s ease-in-out infinite alternate; animation-delay: -3.6s; }
+  .g5 { left: 35.9%; width: 17px; height: 173%; animation: glyph-fall-a 12.7s ease-in-out infinite alternate; animation-delay: -9.4s; }
+  .g6 { left: 44.6%; width: 20px; height: 156%; animation: glyph-fall-b 14.6s ease-in-out infinite alternate; animation-delay: -4.9s; }
+  .g7 { left: 53.2%; width: 13px; height: 168%; animation: glyph-fall-a 17.2s ease-in-out infinite alternate; animation-delay: -12.3s; }
+  .g8 { left: 61.4%; width: 23px; height: 151%; animation: glyph-fall-b 13.2s ease-in-out infinite alternate; animation-delay: -7.8s; }
+  .g9 { left: 69.1%; width: 15px; height: 165%; animation: glyph-fall-a 10.9s ease-in-out infinite alternate; animation-delay: -2.7s; }
+  .g10 { left: 77.3%; width: 22px; height: 159%; animation: glyph-fall-b 15.7s ease-in-out infinite alternate; animation-delay: -10.2s; }
+  .g11 { left: 85.7%; width: 14px; height: 172%; animation: glyph-fall-a 12.1s ease-in-out infinite alternate; animation-delay: -5.3s; }
+  .g12 { left: 93.1%; width: 19px; height: 154%; animation: glyph-fall-b 16.8s ease-in-out infinite alternate; animation-delay: -11.6s; }
 
   @keyframes glyph-fall-a {
     from {
@@ -177,12 +177,9 @@ const glyphOpacity =
   }
 
   @keyframes dither-scan {
-    from {
-      transform: translate3d(0, -24%, 0);
-    }
-    to {
-      transform: translate3d(0, 24%, 0);
-    }
+    0% { transform: translate3d(0, -55%, 0); opacity: 0; }
+    12%, 88% { opacity: 1; }
+    100% { transform: translate3d(0, 55%, 0); opacity: 0; }
   }
 
   @keyframes glyph-fall-b {

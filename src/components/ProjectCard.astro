@@ -1,6 +1,5 @@
 ---
-import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import ProjectThumbnail from "./ProjectThumbnail.astro";
 import type { Project } from "../types/project";
 
 interface Props {
@@ -21,7 +20,7 @@ const isList = variant === "list";
 ---
 
 <article
-  class={`group hover-accent-card surface-card js-foil border border-white/15 ${
+  class={`group hover-accent-card surface-card border border-white/15 ${
     isList
       ? "p-4 sm:p-6 rounded-2xl transition-all duration-300 hover:-translate-y-0.5"
       : "rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
@@ -31,28 +30,11 @@ const isList = variant === "list";
   {
     isList ? (
       <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
-        <div class="w-full sm:w-24 shrink-0">
-          {typeof project.image === "string" ? (
-            <Image
-              src={project.image}
-              alt={project.title}
-              inferSize
-              class="w-full sm:w-24 h-48 sm:h-24 rounded-xl object-cover"
-              loading={eager ? "eager" : "lazy"}
-            />
-          ) : (
-            <Image
-              src={project.image as ImageMetadata}
-              alt={project.title}
-              width={400}
-              height={400}
-              class="w-full sm:w-24 h-48 sm:h-24 rounded-xl object-cover"
-              loading={eager ? "eager" : "lazy"}
-            />
-          )}
+        <div class="w-full sm:w-40 shrink-0">
+          <ProjectThumbnail project={project} eager={eager} />
           {!hasLinks && (
             <div class="mt-2 flex justify-center">
-              <span class="inline-flex px-2 py-1 border border-white/20 text-white/55 rounded-md text-[10px] uppercase tracking-[0.12em]">
+              <span class="geist-badge">
                 Under NDA
               </span>
             </div>
@@ -73,7 +55,7 @@ const isList = variant === "list";
               project.tags.map((tech) => {
                 return (
                   <span
-                    class="px-3 py-1 border rounded-full text-sm transition-colors duration-300 bg-zinc-700/45 text-zinc-100 border-zinc-400/40 group-hover:bg-emerald-500/10 group-hover:text-emerald-100 group-hover:border-emerald-300/55"
+                    class="geist-badge"
                     aria-label={`Technology: ${tech}`}
                   >
                     {tech}
@@ -83,13 +65,13 @@ const isList = variant === "list";
             }
           </div>
           {
-            showActions && (
+            showActions && hasLinks && (
               <div class="flex flex-wrap gap-2">
                 {
                   project.demoUrl && (
                     <a
                       href={project.demoUrl}
-                      class="px-3 py-1 text-sm rounded-lg border border-white/30 text-white/85 hover:text-white hover:border-emerald-300/60 transition-colors"
+                      class="geist-button"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View live demo of ${project.title}`}
@@ -102,7 +84,7 @@ const isList = variant === "list";
                   project.githubUrl && (
                     <a
                       href={project.githubUrl}
-                      class="px-3 py-1 text-sm rounded-lg border border-white/30 text-white/85 hover:text-white hover:border-emerald-300/60 transition-colors"
+                      class="geist-button"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View source code of ${project.title}`}
@@ -118,29 +100,12 @@ const isList = variant === "list";
       </div>
     ) : (
       <>
-        <div class="relative h-48 overflow-hidden">
-          {typeof project.image === "string" ? (
-            <Image
-              src={project.image}
-              alt={project.title}
-              inferSize
-              class="w-full h-full object-cover"
-              loading={eager ? "eager" : "lazy"}
-            />
-          ) : (
-            <Image
-              src={project.image as ImageMetadata}
-              alt={project.title}
-              width={400}
-              height={192}
-              class="w-full h-full object-cover"
-              loading={eager ? "eager" : "lazy"}
-            />
-          )}
+        <div class="relative p-3 pb-0">
+          <ProjectThumbnail project={project} eager={eager} />
           {
             project.featured && (
               <span
-                class="absolute top-4 right-4 bg-emerald-900/80 text-white px-3 py-1 rounded-full text-sm border border-emerald-300/35"
+                class="geist-badge geist-featured absolute top-5 left-5 pointer-events-none"
                 aria-label="Featured project"
               >
                 Featured
@@ -164,7 +129,7 @@ const isList = variant === "list";
                 return (
                   <span
                     data-tag={tag.toLowerCase()}
-                    class="px-3 py-1 border rounded-full text-sm transition-colors duration-300 bg-zinc-700/45 text-zinc-100 border-zinc-400/40 group-hover:bg-emerald-500/10 group-hover:text-emerald-100 group-hover:border-emerald-300/55"
+                    class="geist-badge"
                     aria-label={`Technology: ${tag}`}
                   >
                     {tag}
@@ -181,7 +146,7 @@ const isList = variant === "list";
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex-1 text-center px-4 py-2 bg-gradient-to-r from-zinc-800 via-emerald-900 to-zinc-800 text-white rounded-xl border border-white/20 focus-visible:ring-2 focus-visible:ring-emerald-200/35"
+                  class="geist-button geist-primary flex-1"
                   aria-label={`View live demo of ${project.title}`}
                 >
                   Live Demo
@@ -194,7 +159,7 @@ const isList = variant === "list";
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex-1 text-center px-4 py-2 border border-white/35 text-white/90 rounded-xl hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-200/35 transition-colors"
+                  class="geist-button flex-1"
                   aria-label={`View source code of ${project.title}`}
                 >
                   View Code
@@ -202,7 +167,7 @@ const isList = variant === "list";
               )
             }
             {!hasLinks && (
-              <span class="px-3 py-1 border border-white/20 text-white/55 rounded-xl text-xs uppercase tracking-[0.14em]">
+              <span class="geist-badge">
                 Under NDA
               </span>
             )}

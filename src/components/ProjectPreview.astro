@@ -1,0 +1,118 @@
+---
+import InterfaceIcon from "./InterfaceIcon.astro";
+---
+
+<dialog id="project-preview" aria-labelledby="preview-title">
+  <div class="preview-shell">
+    <header class="preview-toolbar">
+      <div class="preview-heading">
+        <h2 id="preview-title"></h2>
+      </div>
+      <button type="button" id="preview-zoom" aria-pressed="false">Enlarge</button>
+      <a id="preview-original" target="_blank" rel="noopener" aria-label="Open image in a new tab" title="Open image in a new tab">
+        <InterfaceIcon name="external" />
+      </a>
+      <button type="button" id="preview-close" aria-label="Close preview" autofocus>
+        <InterfaceIcon name="close" />
+      </button>
+    </header>
+    <div class="preview-viewport" tabindex="0" aria-label="Project screenshot">
+      <p id="preview-status" role="status">Loading preview...</p>
+      <img id="preview-image" alt="" hidden />
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { translate } from "../i18n/translations";
+  const dialog = document.querySelector<HTMLDialogElement>("#project-preview")!;
+  const image = document.querySelector<HTMLImageElement>("#preview-image")!;
+  const title = document.querySelector<HTMLElement>("#preview-title")!;
+  const zoom = document.querySelector<HTMLButtonElement>("#preview-zoom")!;
+  const status = document.querySelector<HTMLElement>("#preview-status")!;
+  const viewport = document.querySelector<HTMLElement>(".preview-viewport")!;
+  let trigger: HTMLElement | null = null;
+  let previousOverflow = "";
+  let fallback = "";
+  let triedFallback = false;
+  const localize = (text: string) => translate(text, document.documentElement.lang === "es" ? "es" : "en");
+  function sizePreview() {
+    const ratio = image.naturalWidth / image.naturalHeight || 1;
+    const width = dialog.classList.contains("is-enlarged")
+      ? Math.min(960, window.innerWidth - 32)
+      : Math.min(960, window.innerWidth - 32, Math.max(280, (window.innerHeight - 112) * ratio));
+    dialog.style.setProperty("--preview-width", `${width}px`);
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-project-preview]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== "function") return;
+      event.preventDefault();
+      trigger = link;
+      title.textContent = localize(link.dataset.projectTitle || "");
+      image.alt = title.textContent;
+      status.textContent = localize("Loading preview...");
+      status.hidden = false;
+      image.hidden = true;
+      dialog.classList.remove("is-enlarged");
+      zoom.setAttribute("aria-pressed", "false");
+      zoom.textContent = localize("Enlarge");
+      document.querySelector<HTMLAnchorElement>("#preview-original")!.href = link.href;
+      fallback = link.dataset.previewFallback || "";
+      triedFallback = false;
+      image.removeAttribute("src");
+      dialog.style.setProperty("--preview-width", "min(480px, calc(100vw - 32px))");
+      image.src = link.href;
+      previousOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = "hidden";
+      dialog.showModal();
+      viewport.scrollTop = 0;
+    });
+  });
+  image.addEventListener("load", () => { image.hidden = false; status.hidden = true; sizePreview(); });
+  image.addEventListener("error", () => {
+    if (!triedFallback && fallback) {
+      triedFallback = true;
+      image.src = fallback;
+      return;
+    }
+    image.hidden = true;
+    status.hidden = false;
+    status.textContent = localize("Preview unavailable. Open the image in a new tab.");
+  });
+  window.addEventListener("resize", () => { if (dialog.open && image.naturalWidth) sizePreview(); });
+  document.querySelector("#preview-close")!.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    document.documentElement.style.overflow = previousOverflow;
+    trigger?.focus({ preventScroll: true });
+  });
+  zoom.addEventListener("click", () => {
+    const enlarged = dialog.classList.toggle("is-enlarged");
+    zoom.setAttribute("aria-pressed", String(enlarged));
+    zoom.textContent = localize(enlarged ? "Fit image" : "Enlarge");
+    sizePreview();
+    viewport.scrollTop = 0;
+  });
+</script>
+
+<style>
+  dialog { width: var(--preview-width, 480px); max-width: calc(100vw - 32px); max-height: calc(100dvh - 24px); padding: 0; margin: auto; border: 0; background: transparent; color: #fff; overflow: visible; }
+  dialog::backdrop { background: #080b0ade; backdrop-filter: blur(5px); }
+  .preview-shell { display: flex; flex-direction: column; }
+  .preview-toolbar { display: flex; align-items: center; gap: 4px; padding: 0 0 8px; }
+  .preview-heading { flex: 1; min-width: 0; }
+  h2 { font: 500 14px "Geist", sans-serif; text-transform: none; letter-spacing: 0; margin: 0; overflow-wrap: anywhere; }
+  button, .preview-toolbar a { flex-shrink: 0; min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 8px; border: 0; border-radius: 8px; font-size: 13px; cursor: pointer; color: inherit; }
+  button:hover, .preview-toolbar a:hover { background: #ffffff18; }
+  .preview-viewport { min-height: 0; max-height: calc(100dvh - 96px); overflow: auto; overscroll-behavior: contain; border-radius: 8px; }
+  img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 96px); object-fit: contain; margin-inline: auto; }
+  .is-enlarged img { max-height: none; }
+  #preview-status { padding: 24px; background: #171a18; color: #eee; font-size: 14px; margin: 0; border-radius: 8px; }
+  :global(html[data-theme="light"]) dialog { color: #fff; }
+  @media (max-width: 480px) { .preview-toolbar { gap: 0; } h2 { font-size: 13px; } }
+</style>

@@ -1,0 +1,30 @@
+---
+import InterfaceIcon from "./InterfaceIcon.astro";
+import { Image, getImage } from "astro:assets";
+import type { Project } from "../types/project";
+interface Props { project: Project; eager?: boolean; }
+const { project, eager = false } = Astro.props;
+const preview = await getImage({ src: project.image, width: typeof project.image === "string" ? 1800 : Math.min(project.image.width, 1800), format: "webp", quality: 85, ...(typeof project.image === "string" ? { inferSize: true } : {}) });
+---
+
+<a class="project-thumbnail" href={preview.src} target="_blank" rel="noopener" data-project-preview data-preview-fallback={typeof project.image === "string" ? project.image : project.image.src} data-project-title={project.title} aria-label={`Preview image of ${project.title}`} aria-haspopup="dialog">
+  {typeof project.image === "string" ? (
+    <Image src={project.image} alt={project.title} inferSize width={640} class="thumbnail-image" loading={eager ? "eager" : "lazy"} />
+  ) : (
+    <Image src={project.image} alt={project.title} width={640} class="thumbnail-image" loading={eager ? "eager" : "lazy"} />
+  )}
+  <span class="preview-hint">
+    <InterfaceIcon name="expand" />
+    <span>View image</span>
+  </span>
+</a>
+
+<style>
+  .project-thumbnail { display: block; position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: #181b19; border: 1px solid #ffffff20; }
+  .thumbnail-image { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 320ms cubic-bezier(.22,1,.36,1); }
+  .preview-hint :global(svg) { width: 12px; height: 12px; }
+  .project-thumbnail:hover .thumbnail-image { transform: scale(1.025); }
+  .preview-hint { position: absolute; right: 6px; bottom: 6px; display: flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 5px; background: #111e; color: #fff; font-size: 11px; line-height: 16px; pointer-events: none; }
+  :global(html[data-theme="light"]) .project-thumbnail { background: #eee; border-color: #d0d0cd; }
+  @media (prefers-reduced-motion: reduce) { .thumbnail-image { transition: none; } }
+</style>

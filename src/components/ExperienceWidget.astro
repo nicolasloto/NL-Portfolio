@@ -1,7 +1,9 @@
 ---
+import InterfaceIcon from "./InterfaceIcon.astro";
 interface Experience {
   title: string;
   company: string;
+  companyUrl?: string;
   period: string;
   description: string[];
   technologies: string[];
@@ -9,6 +11,7 @@ interface Experience {
 
 interface Education {
   degree: string;
+  icon: Astro.ComponentProps<typeof InterfaceIcon>["name"];
   school: string;
   period: string;
   achievements: string[];
@@ -18,17 +21,21 @@ const experiences: Experience[] = [
   {
     title: "Frontend Developer",
     company: "Oasis",
+    companyUrl: "https://bingopilar.com.ar/",
     period: "Jan 2026 - Present",
     description: [
-      "",
+      "Develop and refine customer-facing interfaces and internal tools, including self-service kiosks, minibus tracking, registration flows, and administrative panels.",
+      "Work on touch and responsive interactions, live maps, multi-step forms, and API integration, with attention to clear feedback and recovery when requests fail or sessions are interrupted.",
     ],
     technologies: ["React", "Tailwind", "TypeScript", "Figma", "Jira"],
   },  {
     title: "Frontend Developer",
     company: "Imaginar",
+    companyUrl: "https://www.imaginar.com.ar/",
     period: "Oct 2024 - Dec 2024",
     description: [
-      "Developed tools for schedule and shift management, plus a rental system for owners and properties. Used Slack, Bitbucket, and Jira for team collaboration and version control.",
+      "Developed interfaces for schedule and shift management, alongside rental workflows for property owners and properties, using PHP, Laravel, and Livewire.",
+      "Collaborated with the team through Slack, Bitbucket, and Jira for delivery tracking and version control.",
     ],
     technologies: ["PHP", "Laravel", "Livewire", "Docker", "WSL"],
   },
@@ -37,7 +44,8 @@ const experiences: Experience[] = [
     company: "Quality Wines",
     period: "Jul 2023 - Dec 2024",
     description: [
-      "Led development of a management system and online store for Quality Bar as part of a professional internship.",
+      "Coordinated a professional internship team delivering an online store and administrative dashboard for Quality Bar / Quality Wines.",
+      "Aligned the team around project objectives and supported interface design and delivery across customer-facing shopping and internal management workflows.",
     ],
     technologies: ["Figma", "Notion", "React", "Tailwind", "Node.js"],
   },
@@ -45,7 +53,8 @@ const experiences: Experience[] = [
 
 const education: Education[] = [
   {
-    degree: "🎓 Higher Technician Degree in Software Development",
+    degree: "Higher Technician Degree in Software Development",
+    icon: "code",
     school: "ITSE - Instituto Tecnológico de Santiago del Estero",
     period: "2023 - 2024",
     achievements: [
@@ -55,7 +64,8 @@ const education: Education[] = [
     ],
   },
   {
-    degree: "🇬🇧 English Teaching Studies",
+    degree: "English Teaching Studies",
+    icon: "book",
     school: "ISFD Nº 1 - Instituto Superior de Formación Docente No. 1",
     period: "2018 - 2022",
     achievements: [
@@ -65,7 +75,8 @@ const education: Education[] = [
     ],
   },
   {
-    degree: "🎨 Graphic Design Studies",
+    degree: "Graphic Design Studies",
+    icon: "design",
     school: "Instituto Superior San Jorge",
     period: "2015 - 2017",
     achievements: [
@@ -79,7 +90,7 @@ const education: Education[] = [
 
 <div class="space-y-8">
   <section
-    class="surface-panel js-foil backdrop-blur-lg rounded-3xl p-6 shadow-xl border border-white/30"
+    class="surface-panel rounded-3xl p-6 shadow-xl border border-white/30"
   >
     <h3 class="text-2xl font-semibold text-white mb-6">Work Experience</h3>
     <div class="space-y-6">
@@ -89,20 +100,20 @@ const education: Education[] = [
             <div class="flex flex-col sm:flex-row justify-between items-start gap-2 mb-4">
               <div>
                 <h4 class="text-xl font-medium text-white">{exp.title}</h4>
-                <p class="text-white/75">{exp.company}</p>
+                <p class="text-white/75">{exp.companyUrl ? <a class="geist-company" href={exp.companyUrl}>{exp.company} <InterfaceIcon name="external" /></a> : exp.company}</p>
               </div>
-              <span class="text-sm text-white bg-zinc-700 border border-zinc-500 px-3 py-1 rounded-full whitespace-nowrap transition-colors duration-300 group-hover:bg-emerald-800/85 group-hover:border-emerald-300/60">
+              <span class="geist-badge">
                 {exp.period}
               </span>
             </div>
             <ul class="list-disc list-inside text-white/70 mb-3 space-y-1">
-              {exp.description.map((item) => (
+              {exp.description.filter((item) => item.trim()).map((item) => (
                 <li>{item}</li>
               ))}
             </ul>
             <div class="flex flex-wrap gap-2">
               {exp.technologies.map((tech) => (
-                <span class="px-3 py-1 bg-white/10 text-white/85 border border-white/20 rounded-full text-sm transition-colors duration-300 group-hover:border-emerald-300/60">
+                <span class="geist-badge">
                   {tech}
                 </span>
               ))}
@@ -114,7 +125,7 @@ const education: Education[] = [
   </section>
 
   <section
-    class="surface-panel js-foil backdrop-blur-lg rounded-3xl p-6 shadow-xl border border-white/30"
+    class="surface-panel rounded-3xl p-6 shadow-xl border border-white/30"
   >
     <h3 class="text-2xl font-semibold text-white mb-6">Education</h3>
     <div class="space-y-6">
@@ -124,11 +135,11 @@ const education: Education[] = [
             <div class="flex flex-col sm:flex-row justify-between items-start gap-2 mb-4">
               <div>
                 <h4 class="text-xl font-medium text-white">
-                  {edu.degree}
+                  <span class="geist-degree"><InterfaceIcon name={edu.icon} /><span>{edu.degree}</span></span>
                 </h4>
                 <p class="text-white/75">{edu.school}</p>
               </div>
-              <span class="text-sm text-white bg-zinc-700 border border-zinc-500 px-3 py-1 rounded-full whitespace-nowrap transition-colors duration-300 group-hover:bg-emerald-800/70 group-hover:border-emerald-300/50">
+              <span class="geist-badge">
                 {edu.period}
               </span>
             </div>

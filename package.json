@@ -3,14 +3,6 @@
   "type": "module",
   "version": "0.0.1",
   "private": true,
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/larry-xue/apple-style-portfolio"
-  },
-  "author": {
-    "name": "Yujian Xue",
-    "email": "azoux0311@gmail.com"
-  },
   "license": "MIT",
   "scripts": {
     "dev": "astro dev",
@@ -30,5 +22,9 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "tailwindcss": "^3.4.1"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "esbuild@0.27.7": true
   }
 }

@@ -1,21 +1,22 @@
 ---
+import InterfaceIcon from "./InterfaceIcon.astro";
 interface Skill {
   name: string;
   level: "Expert" | "Advanced" | "Intermediate" | "Basic";
-  icon: string;
+  icon: Astro.ComponentProps<typeof InterfaceIcon>["name"];
 }
 
 const skills: Skill[] = [
-  { name: "Figma", level: "Expert", icon: "🖼️" },
-  { name: "Git/GitHub", level: "Expert", icon: "🐙" },
-  { name: "React", level: "Advanced", icon: "⚛️" },
-  { name: "Tailwind CSS", level: "Advanced", icon: "🎨" },
-  { name: "JavaScript", level: "Advanced", icon: "⚡" },
-  { name: "Node.js", level: "Intermediate", icon: "🟢" },
-  { name: "Jira/Trello", level: "Intermediate", icon: "📋" },
-  { name: "Databases", level: "Basic", icon: "🧮" },
-  { name: "Docker", level: "Basic", icon: "🐳" },
-  { name: "PHP", level: "Basic", icon: "🐘" },
+  { name: "Figma", level: "Expert", icon: "design" },
+  { name: "Git/GitHub", level: "Expert", icon: "branch" },
+  { name: "React", level: "Advanced", icon: "code" },
+  { name: "Tailwind CSS", level: "Advanced", icon: "layout" },
+  { name: "JavaScript", level: "Advanced", icon: "code" },
+  { name: "Node.js", level: "Intermediate", icon: "terminal" },
+  { name: "Jira/Trello", level: "Intermediate", icon: "list" },
+  { name: "Databases", level: "Basic", icon: "database" },
+  { name: "Docker", level: "Basic", icon: "box" },
+  { name: "PHP", level: "Basic", icon: "code" },
 ];
 
 const levelRowColors = {
@@ -34,19 +35,17 @@ const levelBadgeColors = {
 ---
 
 <div
-  class="surface-panel js-foil backdrop-blur-lg rounded-3xl p-6 shadow-xl border border-white/30"
+  class="surface-panel rounded-3xl p-6 shadow-xl border border-white/30"
 >
   <h3 class="text-2xl font-semibold mb-4 text-white">Skills</h3>
   <div class="space-y-4">
     {
       skills.map((skill) => (
         <div
-          class={`group skill-row level-${skill.level.toLowerCase()} flex items-center justify-between p-3 rounded-xl transition-colors duration-200 border border-transparent ${levelRowColors[skill.level]}`}
+          class={`group skill-row level-${skill.level.toLowerCase()} flex flex-wrap gap-3 items-center justify-between p-3 rounded-xl transition-colors duration-200 border border-transparent ${levelRowColors[skill.level]}`}
         >
           <div class="flex items-center gap-3">
-            <span class="text-xl" aria-hidden="true">
-              {skill.icon}
-            </span>
+            <span class="geist-icon"><InterfaceIcon name={skill.icon} /></span>
             <span class="font-medium text-white/90">{skill.name}</span>
           </div>
           <span
@@ -61,33 +60,20 @@ const levelBadgeColors = {
 </div>
 
 <style>
+  .badge-basic { --level-bg: #253129; --level-ink: #cfddd2; --level-border: #617466; }
+  .badge-intermediate { --level-bg: #17372c; --level-ink: #b0e8c8; --level-border: #488765; }
+  .badge-advanced { --level-bg: #175039; --level-ink: #c0f5d7; --level-border: #61ab7d; }
+  .badge-expert { --level-bg: #8feab3; --level-ink: #102518; --level-border: #afefc6; }
+
+  :global(html[data-theme="light"]) .badge-basic { --level-bg: #e5e8e4; --level-ink: #37453c; --level-border: #a1aea4; }
+  :global(html[data-theme="light"]) .badge-intermediate { --level-bg: #d9e9de; --level-ink: #254b34; --level-border: #8bad99; }
+  :global(html[data-theme="light"]) .badge-advanced { --level-bg: #bde0c7; --level-ink: #18412a; --level-border: #79a98b; }
+  :global(html[data-theme="light"]) .badge-expert { --level-bg: #22513a; --level-ink: #fff; --level-border: #22513a; }
+
   .skill-badge {
-    background: rgba(63, 63, 70, 0.95);
-    color: rgba(244, 244, 245, 0.95);
-    border: 1px solid rgba(113, 113, 122, 0.8);
-  }
-
-  .skill-row.level-basic:hover .skill-badge {
-    background: rgba(6, 78, 59, 0.58);
-    border-color: rgba(167, 243, 208, 0.5);
-    color: rgba(236, 253, 245, 0.95);
-  }
-
-  .skill-row.level-intermediate:hover .skill-badge {
-    background: rgba(6, 95, 70, 0.72);
-    border-color: rgba(167, 243, 208, 0.6);
-    color: rgba(236, 253, 245, 0.95);
-  }
-
-  .skill-row.level-advanced:hover .skill-badge {
-    background: rgba(6, 120, 86, 0.84);
-    border-color: rgba(167, 243, 208, 0.72);
-    color: rgba(240, 253, 250, 1);
-  }
-
-  .skill-row.level-expert:hover .skill-badge {
-    background: rgba(5, 150, 105, 0.95);
-    border-color: rgba(167, 243, 208, 0.84);
-    color: rgba(255, 255, 255, 1);
+    background: var(--level-bg);
+    color: var(--level-ink);
+    border: 1px solid var(--level-border);
+    box-shadow: none;
   }
 </style>

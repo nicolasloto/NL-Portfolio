@@ -1,15 +1,17 @@
 import type { Project } from "../types/project";
 import qualityLanding from "../assets/quality-landing.jpg";
 import qualityDashboard from "../assets/quality-dashboard.jpg";
-import totem from "../assets/totem.png";
-import minibus from "../assets/minibus.png";
+import totem from "../assets/oasis-kiosk-welcome.png";
+import minibus from "../assets/minibus-map-mobile.png";
+import events from "../assets/oasis-events-mobile.png";
+import registration from "../assets/betponcho-registration-desktop.png";
 
 export const projects: Project[] = [
   {
     id: 1,
-    title: "Campaigns Totem Oasis",
+    title: "Self-Service Campaign Kiosk",
     description:
-      "Self-service kiosk system that handles customer check-in, campaign enrollment, and automated QR voucher generation for in-store raffles and rewards.",
+      "Self-service campaign kiosk for customer registration, prize selection, and QR voucher printing. Worked on touch interactions, clear confirmation steps, and recovery flows for delayed registrations and printing issues.",
     image: totem,
     tags: ["Kiosk", "React", "Tailwind", "Node.js"],
     demoUrl: "",
@@ -18,9 +20,9 @@ export const projects: Project[] = [
   },
   {
     id: 2,
-    title: "Minibus Oasis",
+    title: "Shuttle Fleet Tracking",
     description:
-      "A minibus operations platform with live trip tracking, passenger event logging, geolocation, and role-based dashboards for drivers and admins.",
+      "Minibus operations platform for live trip tracking and passenger event history. Refined the map experience with a desktop side panel, a mobile bottom sheet, and filtered event lists, alongside fixes for trips left active after interruptions.",
     image: minibus,
     tags: ["GPS", "React", "Tailwind", "Node.js"],
     demoUrl: "",
@@ -28,10 +30,28 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 3,
-    title: "Quality Wines Store",
+    id: 5,
+    title: "Event Discovery & Ticketing",
     description:
-      "Responsive e-commerce platform delivering a modern, seamless shopping experience. Includes product listings, detailed pages and an intuitive cart.",
+      "Event discovery and ticket reservation interface for Bingo Oasis Pilar. Worked on the responsive event listing, event details, and content presentation so visitors can find an event and continue to their reservation.",
+    image: events,
+    tags: ["Events", "React", "Tailwind"],
+    featured: true,
+  },
+  {
+    id: 6,
+    title: "Online Account Registration",
+    description:
+      "Multi-step registration interface for BetPoncho. Worked on form validation, campaign-specific content, and session recovery so users can resume an interrupted registration without starting over.",
+    image: registration,
+    tags: ["Forms", "React", "Tailwind"],
+    featured: false,
+  },
+  {
+    id: 3,
+    title: "Wine E-commerce Storefront",
+    description:
+      "Online storefront for Quality Wines, developed during a professional internship. As Product Manager, coordinated the team around the catalog, product pages, and shopping cart, connecting interface design with the store's requirements.",
     image: qualityLanding,
     tags: ["Store", "React", "Tailwind", "Node.js"],
     demoUrl: "https://qualitywines-store.vercel.app/",
@@ -41,9 +61,9 @@ export const projects: Project[] = [
   },
   {
     id: 4,
-    title: "Store Dashboard",
+    title: "E-commerce Operations Dashboard",
     description:
-      "A comprehensive platform for managing products, orders, and user data. It includes real-time updates, role-based access, and optimized workflows to streamline operations and enhance efficiency.",
+      "Administrative dashboard supporting the Quality Wines store, with product, order, and user management. Part of the internship project I coordinated as Product Manager, bringing customer-facing shopping flows and internal operations into one product scope.",
     image: qualityDashboard,
     tags: ["CRUD", "React", "Tailwind", "Node.js"],
     demoUrl: "https://qualitywines-admin.vercel.app/",

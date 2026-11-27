@@ -1,4 +1,7 @@
+import { translate } from "../i18n/translations";
+
 export function initContactForm(): void {
+  const localize = (text: string) => translate(text, document.documentElement.lang === "es" ? "es" : "en");
   const form = document.getElementById("contact-form");
   if (!(form instanceof HTMLFormElement)) return;
 
@@ -16,8 +19,8 @@ export function initContactForm(): void {
   if (!(emailInput instanceof HTMLInputElement)) return;
   if (!(messageInput instanceof HTMLTextAreaElement)) return;
   if (!(submitBtn instanceof HTMLButtonElement)) return;
-  const idleLabel = submitBtn.dataset.idleLabel || "Send Message";
-  const loadingLabel = submitBtn.dataset.loadingLabel || "Sending...";
+  const idleLabel = () => localize("Send Message");
+  const loadingLabel = () => localize("Sending...");
 
   const setFeedback = (
     text = "",
@@ -41,10 +44,12 @@ export function initContactForm(): void {
     let msg = "";
     if (nameInput.validity.valueMissing) {
       msg = "Please enter your name.";
-    } else if (nameInput.validity.tooShort || nameInput.validity.patternMismatch) {
-      msg = "Use 2-120 valid characters for your name.";
+    } else if (nameInput.value.trim().length < 2) {
+      msg = "Please enter at least 2 characters for your name.";
     }
+    msg = localize(msg);
     nameInput.setCustomValidity(msg);
+    nameInput.setAttribute("aria-invalid", String(Boolean(msg)));
     setInlineError(nameError, msg);
   };
 
@@ -55,7 +60,9 @@ export function initContactForm(): void {
     } else if (emailInput.validity.typeMismatch) {
       msg = "Please enter a valid email address.";
     }
+    msg = localize(msg);
     emailInput.setCustomValidity(msg);
+    emailInput.setAttribute("aria-invalid", String(Boolean(msg)));
     setInlineError(emailError, msg);
   };
 
@@ -75,7 +82,6 @@ export function initContactForm(): void {
     if (!localPart) return;
     emailInput.value = `${localPart}@${domain}`;
     emailInput.focus();
-    emailInput.setSelectionRange(emailInput.value.length, emailInput.value.length);
     setEmailMessage();
     updateEmailSuggestions();
   };
@@ -87,7 +93,9 @@ export function initContactForm(): void {
     } else if (messageInput.validity.tooShort) {
       msg = "Message must be at least 10 characters.";
     }
+    msg = localize(msg);
     messageInput.setCustomValidity(msg);
+    messageInput.setAttribute("aria-invalid", String(Boolean(msg)));
     setInlineError(messageError, msg);
   };
 
@@ -132,7 +140,7 @@ export function initContactForm(): void {
     setFeedback("Sending message...");
     submitBtn.disabled = true;
     submitBtn.classList.add("opacity-70", "cursor-not-allowed");
-    submitBtn.textContent = loadingLabel;
+    submitBtn.textContent = loadingLabel();
     form.setAttribute("aria-busy", "true");
 
     try {
@@ -151,6 +159,10 @@ export function initContactForm(): void {
       if (response.ok && data?.ok) {
         setFeedback("Message sent successfully.", "ok");
         form.reset();
+        [nameInput, emailInput, messageInput].forEach((input) => {
+          input.setCustomValidity("");
+          input.removeAttribute("aria-invalid");
+        });
         setInlineError(nameError, "");
         setInlineError(emailError, "");
         setInlineError(messageError, "");
@@ -166,10 +178,15 @@ export function initContactForm(): void {
     } finally {
       submitBtn.disabled = false;
       submitBtn.classList.remove("opacity-70", "cursor-not-allowed");
-      submitBtn.textContent = idleLabel;
+      submitBtn.textContent = idleLabel();
       form.setAttribute("aria-busy", "false");
     }
   });
 
+  document.addEventListener("languagechange", () => {
+    if (nameInput.getAttribute("aria-invalid") === "true") setNameMessage();
+    if (emailInput.getAttribute("aria-invalid") === "true") setEmailMessage();
+    if (messageInput.getAttribute("aria-invalid") === "true") setMessageText();
+  });
   updateEmailSuggestions();
 }

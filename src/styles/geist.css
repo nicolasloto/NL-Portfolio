@@ -1,0 +1,265 @@
+/* Local Astro primitives aligned with the Geist color and material roles. */
+:root {
+  --geist-page: #0a0a0a;
+  --geist-surface: #111;
+  --geist-hover: #1f1f1f;
+  --geist-border: #333;
+  --geist-border-hover: #555;
+  --geist-ink: #ededed;
+  --geist-muted: #a1a1a1;
+  --geist-inverse: #0a0a0a;
+  --geist-focus: #52a8ff;
+  --geist-radius: 6px;
+  --geist-raised-radius: 12px;
+}
+
+html[data-theme="light"] {
+  --geist-page: #fafafa;
+  --geist-surface: #fff;
+  --geist-hover: #f2f2f2;
+  --geist-border: #e5e5e5;
+  --geist-border-hover: #a3a3a3;
+  --geist-ink: #171717;
+  --geist-muted: #666;
+  --geist-inverse: #fff;
+  --geist-focus: #171717;
+}
+
+html body, html[data-theme="light"] body { background: var(--geist-page); }
+
+html body :is(.surface-panel, .surface-card) {
+  background: var(--geist-surface) !important;
+  border: 1px solid var(--geist-border) !important;
+  box-shadow: none !important;
+  border-radius: var(--geist-raised-radius);
+}
+
+html body :is(.surface-panel, .surface-card):hover {
+  border-color: var(--geist-border) !important;
+  box-shadow: none !important;
+}
+
+html :is(.field-control, #contact .field-control) {
+  background: var(--geist-surface) !important;
+  border: 1px solid var(--geist-border-hover) !important;
+  border-radius: var(--geist-radius);
+  color: var(--geist-ink) !important;
+}
+
+html :is(.field-control, #contact .field-control)::placeholder {
+  color: var(--geist-muted) !important;
+}
+
+html :is(.field-control, #contact .field-control):focus {
+  border-color: var(--geist-focus) !important;
+  box-shadow: 0 0 0 1px var(--geist-focus) !important;
+}
+
+html .geist-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--geist-border);
+  border-radius: var(--geist-radius);
+  background: var(--geist-surface);
+  color: var(--geist-ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+html .geist-button:hover { background: var(--geist-hover); text-decoration: none; }
+html .geist-primary { background: var(--geist-ink); color: var(--geist-inverse); border-color: transparent; }
+html .geist-primary:hover { background: color-mix(in srgb, var(--geist-ink) 85%, var(--geist-inverse)); }
+html .geist-button:disabled { opacity: .55; cursor: not-allowed; }
+html .geist-button:focus-visible { outline: 2px solid var(--geist-focus); outline-offset: 3px; }
+
+html .geist-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid var(--geist-border);
+  border-radius: 999px;
+  background: var(--geist-hover);
+  color: var(--geist-ink);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+html .geist-badge.tag-label { min-height: 36px; padding-inline: 12px; }
+html .geist-badge.tag-label-active {
+  background: var(--geist-ink);
+  border-color: var(--geist-ink);
+  color: var(--geist-inverse);
+}
+
+html body .preferences {
+  --control-bg: var(--geist-surface);
+  --control-line: var(--geist-border);
+  --control-active: var(--geist-hover);
+  --control-ink: var(--geist-ink);
+  border-radius: var(--geist-raised-radius);
+}
+
+html .geist-badge.tag-label { cursor: pointer; min-height: 44px; }
+html .geist-badge.tag-label:hover { border-color: var(--geist-border-hover); }
+html .geist-badge.geist-featured {
+  background: var(--geist-ink);
+  color: var(--geist-inverse);
+  border-color: var(--geist-ink);
+}
+
+.geist-icon,
+.geist-degree > svg,
+.geist-company > svg {
+  flex: none;
+  color: var(--geist-muted);
+}
+
+.geist-icon { display: inline-grid; place-items: center; width: 24px; height: 24px; }
+.geist-degree, .geist-company { display: inline-flex; align-items: baseline; gap: 8px; }
+.geist-degree > svg, .geist-company > svg { align-self: center; }
+html .geist-company { text-decoration: underline; text-decoration-color: var(--geist-border-hover); text-underline-offset: 3px; }
+html .geist-company:hover { text-decoration-color: currentColor; }
+html body #contact .info-icon-chip {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--geist-radius);
+  background: var(--geist-hover) !important;
+  border-color: var(--geist-border) !important;
+  color: var(--geist-ink);
+  box-shadow: none !important;
+}
+
+/* Terminal materials are scoped to the content below the hero and the catalog. */
+html :is(.content-stage, .project-stage) {
+  --geist-page: #080e0a;
+  --geist-surface: #101a14;
+  --geist-hover: #1a2a20;
+  --geist-border: #304c3a;
+  --geist-border-hover: #557862;
+  --geist-ink: #e8f5eb;
+  --geist-muted: #a5baac;
+  --geist-focus: #83f4ab;
+  --geist-inverse: #0b2112;
+  --crt-signal: #9af7b5;
+  --crt-tint: #203b2a;
+  --crt-inset: #0c1510;
+  --crt-grain: #91f5b211;
+  --crt-scanline: #9af7b50b;
+  --crt-shadow: #02050399;
+  background:
+    radial-gradient(circle, var(--crt-grain) .65px, transparent 1px) 0 0 / 6px 6px,
+    radial-gradient(circle, var(--crt-grain) .65px, transparent 1px) 3px 3px / 6px 6px,
+    linear-gradient(160deg, var(--crt-tint), transparent 36rem),
+    var(--geist-page);
+}
+
+html[data-theme="light"] :is(.content-stage, .project-stage) {
+  --geist-page: #e8e7e2;
+  --geist-surface: #faf9f5;
+  --geist-hover: #eae9e4;
+  --geist-border: #b9b8af;
+  --geist-border-hover: #77766d;
+  --geist-ink: #20201c;
+  --geist-muted: #53524b;
+  --geist-inverse: #fff;
+  --geist-focus: #30302a;
+  --crt-signal: #292923;
+  --crt-tint: #faf9f3;
+  --crt-inset: #f0efe9;
+  --crt-grain: #24231b12;
+  --crt-scanline: #24231b08;
+  --crt-shadow: #29282030;
+}
+
+html body :is(.content-stage, .project-stage) :is(.surface-panel, .surface-card) {
+  background: linear-gradient(145deg, var(--crt-tint), transparent 13rem), var(--geist-surface) !important;
+  border-color: var(--geist-border) !important;
+  box-shadow: 0 3px 0 var(--crt-shadow), 0 12px 24px -18px var(--crt-shadow) !important;
+}
+
+html body :is(.content-stage, .project-stage) .surface-panel .surface-card {
+  background: var(--crt-inset) !important;
+  box-shadow: inset 0 1px 2px var(--crt-shadow) !important;
+}
+
+html body :is(.content-stage, .project-stage) .surface-panel > h3,
+html body .content-stage #projects > div:first-child > h3 {
+  color: var(--crt-signal) !important;
+  font-family: "Geist Mono", monospace;
+  letter-spacing: -.025em;
+}
+
+html body .content-stage :is(.surface-panel > h3, #projects > div:first-child > h3) {
+  padding-block-end: 10px;
+  border-bottom: 1px solid var(--geist-border);
+  background: repeating-linear-gradient(0deg, var(--crt-scanline) 0 1px, transparent 1px 4px);
+}
+
+.content-stage .availability-light {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--crt-signal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--crt-signal) 20%, transparent);
+}
+
+html body .content-stage .skill-row {
+  background: var(--crt-inset) !important;
+  border-color: var(--geist-border) !important;
+  box-shadow: none !important;
+}
+
+html body .content-stage .skill-row:hover {
+  background: var(--geist-hover) !important;
+  border-color: var(--geist-border-hover) !important;
+}
+
+html body :is(.content-stage, .project-stage) .surface-panel {
+  border-top-color: var(--geist-border-hover) !important;
+}
+
+html body :is(.content-stage, .project-stage) .geist-primary,
+html body .project-stage .tag-label-active,
+html body .project-stage .geist-featured {
+  background: var(--crt-signal) !important;
+  border-color: var(--crt-signal) !important;
+  color: var(--geist-inverse) !important;
+}
+
+html body :is(.content-stage, .project-stage) .geist-primary:hover {
+  background: color-mix(in srgb, var(--crt-signal) 83%, var(--geist-inverse)) !important;
+}
+
+.project-stage > .container > :first-child {
+  background: repeating-linear-gradient(0deg, var(--crt-scanline) 0 1px, transparent 1px 4px);
+  border-block: 1px solid var(--geist-border);
+  padding-block: 1.75rem;
+}
+
+html body .project-stage h1 { color: var(--crt-signal) !important; }
+
+.content-stage :is(#projects, #contact) {
+  scroll-margin-top: max(5rem, calc(env(safe-area-inset-top) + 4rem));
+}
+
+html body #contact {
+  --contact-error: #ffb4ac;
+}
+
+html[data-theme="light"] body #contact {
+  --contact-error: #8c291e;
+}
+
+html body #contact .field-control[aria-invalid="true"] {
+  border-color: var(--contact-error) !important;
+}
+
+html body #contact :is(#name-error, #email-error, #message-error, #contact-feedback.text-rose-300) {
+  color: var(--contact-error) !important;
+  font-weight: 500;
+}

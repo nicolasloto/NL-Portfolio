@@ -21,17 +21,17 @@ const testimonials: Testimonial[] = [
 ];
 ---
 
-<div class="surface-panel js-foil backdrop-blur-lg rounded-3xl p-6 shadow-xl border border-white/30">
+<div class="surface-panel rounded-3xl p-6 shadow-xl border border-white/30">
   <h3 class="text-2xl font-semibold text-white mb-6">What People Say</h3>
-  <div class="grid md:grid-cols-2 gap-6">
+  <div class="grid gap-6">
     {
       testimonials.map((testimonial) => (
         <article
-          class="group hover-accent-card surface-card js-foil p-6 rounded-2xl hover:shadow-lg transition-all duration-300 border border-white/20"
+          class="group hover-accent-card surface-card p-6 rounded-2xl hover:shadow-lg transition-all duration-300 border border-white/20"
           aria-labelledby={`testimonial-${testimonial.author.toLowerCase().replace(/\s+/g, '-')}`}
         >
           <div class="absolute top-3 right-3 text-white/40 text-lg transition-colors duration-300 group-hover:text-emerald-300">"</div>
-          <div class="flex gap-4 items-start">
+          <div class="flex flex-col sm:flex-row gap-4 items-start">
             <Image
               src={testimonial.avatar}
               alt={testimonial.author}
@@ -40,7 +40,7 @@ const testimonials: Testimonial[] = [
               height={48}
               loading="lazy"
             />
-            <div class="flex-1">
+            <div class="min-w-0 flex-1">
               <p
                 id={`testimonial-${testimonial.author.toLowerCase().replace(/\s+/g, '-')}`}
                 class="text-white/70 mb-4 transition-colors duration-300 group-hover:text-white/90"

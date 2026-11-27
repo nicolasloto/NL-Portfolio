@@ -1,4 +1,11 @@
 ---
+import { resolveLanguage } from "../i18n/translations";
+import { resolveTheme } from "../utils/theme";
+import "../styles/light.css";
+import "../styles/geist.css";
+import PreferenceControls from "../components/PreferenceControls.astro";
+import ProjectPreview from "../components/ProjectPreview.astro";
+
 interface Props {
   title: string;
   description?: string;
@@ -14,11 +21,23 @@ const pageUrl = Astro.site
 const socialImage = Astro.site
   ? new URL("/favicon.svg", Astro.site).toString()
   : "/favicon.svg";
+const languageBootstrap = `(() => {
+  let saved = null;
+  try { saved = localStorage.getItem("portfolio-language"); } catch {}
+  document.documentElement.lang = (${resolveLanguage.toString()})(saved, navigator.languages?.length ? navigator.languages : [navigator.language || "en"]);
+})();`;
+const themeBootstrap = `(() => {
+  let saved = null;
+  try { saved = localStorage.getItem("portfolio-theme"); } catch {}
+  document.documentElement.dataset.theme = (${resolveTheme.toString()})(saved, window.matchMedia("(prefers-color-scheme: light)").matches);
+})();`;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
+    <script is:inline set:html={languageBootstrap} />
+    <script is:inline set:html={themeBootstrap} />
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
@@ -44,40 +63,12 @@ const socialImage = Astro.site
     <title>{title}</title>
   </head>
   <body class="text-slate-100">
+    <PreferenceControls />
     <slot />
-    <script is:inline>
-      (() => {
-        if (!window.matchMedia("(pointer: fine)").matches) return;
-
-        const cards = Array.from(document.querySelectorAll(".js-foil"));
-
-        cards.forEach((card) => {
-          if (!(card instanceof HTMLElement)) return;
-          card.classList.add("foil-card");
-          let rafId = 0;
-
-          card.addEventListener(
-            "pointermove",
-            (e) => {
-              if (rafId) return;
-              rafId = requestAnimationFrame(() => {
-                const rect = card.getBoundingClientRect();
-                const px = ((e.clientX - rect.left) / rect.width) * 100;
-                const py = ((e.clientY - rect.top) / rect.height) * 100;
-                card.style.setProperty("--fx", `${px}%`);
-                card.style.setProperty("--fy", `${py}%`);
-                rafId = 0;
-              });
-            },
-            { passive: true }
-          );
-
-          card.addEventListener("pointerleave", () => {
-            card.style.setProperty("--fx", "50%");
-            card.style.setProperty("--fy", "50%");
-          });
-        });
-      })();
+    <ProjectPreview />
+    <script>
+      import "../scripts/language";
+      import "../scripts/theme";
     </script>
   </body>
 </html>
@@ -131,6 +122,22 @@ const socialImage = Astro.site
     color-scheme: dark;
     font-family: "Geist", system-ui, sans-serif;
     scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-hero-soft);
+    outline-offset: 4px;
+  }
+
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   body {
@@ -267,51 +274,6 @@ const socialImage = Astro.site
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 999px;
-  }
-
-  .foil-card {
-    --fx: 50%;
-    --fy: 50%;
-    will-change: background, border-color, box-shadow;
-    transition:
-      border-color var(--motion-fast) var(--ease-standard),
-      box-shadow var(--motion-fast) var(--ease-standard),
-      filter var(--motion-fast) var(--ease-standard);
-  }
-
-  .foil-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.16;
-    transition: opacity var(--motion-fast) var(--ease-standard);
-    background:
-      linear-gradient(
-        120deg,
-        rgba(110, 231, 183, 0.16),
-        rgba(228, 228, 231, 0.12),
-        rgba(167, 243, 208, 0.12)
-      ),
-      linear-gradient(
-        295deg,
-        rgba(228, 228, 231, 0.12),
-        rgba(110, 231, 183, 0.1),
-        rgba(167, 243, 208, 0.1)
-      );
-    background-size: 220% 220%, 220% 220%;
-    background-position: var(--fx) var(--fy), var(--fy) var(--fx);
-    mix-blend-mode: screen;
-    transform: scale(0.98);
-    transition:
-      opacity var(--motion-fast) var(--ease-standard),
-      transform var(--motion-fast) var(--ease-standard);
-  }
-
-  .foil-card:hover::before {
-    opacity: 0.42;
-    transform: scale(1);
   }
 
   .text-black {
